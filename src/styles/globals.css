@@ -1,0 +1,386 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================
+   VIJAY JOSEPH R ULTRA EDITION
+   THE ABSOLUTE TRUTH OF CODING
+   Global Styles & CSS Variables
+   ========================================= */
+
+:root {
+  /* Core Colors */
+  --color-cyber-violet: #8b5cf6;
+  --color-matrix-green: #10b981;
+  --color-neon-pink: #ec4899;
+  --color-cyber-black: #0a0a0f;
+  --color-cyber-dark: #111118;
+  --color-cyber-gray: #1a1a24;
+  
+  /* Glows */
+  --glow-violet: 0 0 20px rgba(139, 92, 246, 0.5);
+  --glow-green: 0 0 20px rgba(16, 185, 129, 0.5);
+  --glow-pink: 0 0 20px rgba(236, 72, 153, 0.5);
+  
+  /* Glass Effect */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: 20px;
+  
+  /* Typography */
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+  --transition-slow: 500ms ease;
+}
+
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-cyber-black);
+  color: #ffffff;
+  min-height: 100vh;
+  overflow: hidden;
+  line-height: 1.6;
+}
+
+/* Selection */
+::selection {
+  background: var(--color-cyber-violet);
+  color: white;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cyber-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-cyber-violet);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a78bfa;
+}
+
+/* Glass Card Component */
+@layer components {
+  .glass-card {
+    @apply relative overflow-hidden;
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+  }
+  
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(139, 92, 246, 0.1) 0%,
+      transparent 50%,
+      rgba(236, 72, 153, 0.05) 100%
+    );
+    pointer-events: none;
+  }
+  
+  /* Neon Text */
+  .neon-text {
+    text-shadow: 
+      0 0 5px currentColor,
+      0 0 10px currentColor,
+      0 0 20px currentColor,
+      0 0 40px currentColor;
+  }
+  
+  .neon-text-violet {
+    color: var(--color-cyber-violet);
+    text-shadow: 
+      0 0 5px var(--color-cyber-violet),
+      0 0 10px var(--color-cyber-violet),
+      0 0 20px var(--color-cyber-violet);
+  }
+  
+  .neon-text-green {
+    color: var(--color-matrix-green);
+    text-shadow: 
+      0 0 5px var(--color-matrix-green),
+      0 0 10px var(--color-matrix-green),
+      0 0 20px var(--color-matrix-green);
+  }
+  
+  .neon-text-pink {
+    color: var(--color-neon-pink);
+    text-shadow: 
+      0 0 5px var(--color-neon-pink),
+      0 0 10px var(--color-neon-pink),
+      0 0 20px var(--color-neon-pink);
+  }
+  
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      135deg,
+      var(--color-cyber-violet) 0%,
+      var(--color-neon-pink) 50%,
+      var(--color-matrix-green) 100%
+    );
+  }
+  
+  /* Cyber Grid Background */
+  .cyber-grid {
+    background-image: 
+      linear-gradient(to right, rgba(139, 92, 246, 0.1) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(139, 92, 246, 0.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  
+  /* Scanline Effect */
+  .scanlines {
+    position: relative;
+  }
+  
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.1) 2px,
+      rgba(0, 0, 0, 0.1) 4px
+    );
+    pointer-events: none;
+  }
+  
+  /* Glitch Effect */
+  .glitch {
+    position: relative;
+  }
+  
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .glitch::before {
+    animation: glitch-1 0.3s infinite linear alternate-reverse;
+    color: var(--color-neon-pink);
+    clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+  }
+  
+  .glitch::after {
+    animation: glitch-2 0.3s infinite linear alternate-reverse;
+    color: var(--color-matrix-green);
+    clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+  }
+  
+  /* Code Block Styling */
+  .code-block {
+    @apply font-mono text-sm;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+  }
+  
+  /* Button Styles */
+  .cyber-button {
+    @apply relative px-6 py-3 font-semibold tracking-wider uppercase;
+    background: linear-gradient(135deg, var(--color-cyber-violet), var(--color-neon-pink));
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all var(--transition-normal);
+  }
+  
+  .cyber-button::before {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    background: var(--color-cyber-dark);
+    border-radius: 6px;
+    transition: opacity var(--transition-normal);
+  }
+  
+  .cyber-button:hover::before {
+    opacity: 0;
+  }
+  
+  .cyber-button span {
+    position: relative;
+    z-index: 1;
+  }
+  
+  /* Progress Bar */
+  .progress-bar {
+    @apply h-1 rounded-full overflow-hidden;
+    background: rgba(139, 92, 246, 0.2);
+  }
+  
+  .progress-bar-fill {
+    @apply h-full rounded-full;
+    background: linear-gradient(90deg, var(--color-cyber-violet), var(--color-neon-pink));
+    transition: width var(--transition-normal);
+  }
+}
+
+/* Animations */
+@keyframes glitch-1 {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes glitch-2 {
+  0% { transform: translate(0); }
+  20% { transform: translate(2px, -2px); }
+  40% { transform: translate(2px, 2px); }
+  60% { transform: translate(-2px, -2px); }
+  80% { transform: translate(-2px, 2px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes matrix-fall {
+  0% {
+    transform: translateY(-100%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+  75% {
+    transform: translateY(10px) rotate(-2deg);
+  }
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: var(--color-cyber-violet); }
+}
+
+/* Matrix Rain Character */
+.matrix-char {
+  font-family: var(--font-mono);
+  color: var(--color-matrix-green);
+  text-shadow: 0 0 10px var(--color-matrix-green);
+  animation: matrix-fall linear infinite;
+}
+
+/* Floating Orb */
+.floating-orb {
+  @apply absolute rounded-full;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(139, 92, 246, 0.8),
+    rgba(139, 92, 246, 0.2)
+  );
+  box-shadow: var(--glow-violet);
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Slide Container */
+.slide-container {
+  @apply w-full h-full flex items-center justify-center p-8;
+  perspective: 1000px;
+}
+
+/* 3D Card */
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform var(--transition-slow);
+}
+
+.card-3d:hover {
+  transform: rotateY(5deg) rotateX(-5deg);
+}
+
+/* Utility Classes */
+.text-balance {
+  text-wrap: balance;
+}
+
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Print Styles for PDF */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+  
+  .glass-card {
+    background: #f0f0f0 !important;
+    border: 1px solid #ccc !important;
+  }
+}
